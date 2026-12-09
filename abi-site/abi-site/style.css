@@ -1,0 +1,983 @@
+/* =========================================================
+   Schriften (liegen im Ordner fonts, funktionieren offline)
+   ========================================================= */
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+}
+
+/* =========================================================
+   Farben – an einer Stelle, damit man sie leicht ändern kann
+   ========================================================= */
+:root {
+  --lila-dunkel: #4a2896;
+  --lila: #6a45d1;
+  --lila-hell: #9a7cf0;
+  --lila-zahl: #4a2d9a;
+  --hintergrund: #f6f4fb;
+  --text: #22193a;
+  --text-grau: #5a5470;
+  --fuss: #241a3f;
+}
+
+/* =========================================================
+   Grundeinstellungen
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--hintergrund);
+}
+
+h1, h2, h3 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+img {
+  display: block;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--lila-hell);
+  outline-offset: 3px;
+}
+
+/* Inhalt mittig, nicht breiter als 70rem */
+.wrap {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =========================================================
+   Kopfbereich (lila Verlauf mit Punktmuster)
+   ========================================================= */
+.hero {
+  position: relative;
+  color: white;
+  padding-bottom: 6rem;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.6px),
+    linear-gradient(125deg, var(--lila-dunkel) 0%, var(--lila) 55%, var(--lila-hell) 100%);
+  background-size: 22px 22px, auto;
+}
+
+/* Menü */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.6rem;
+}
+
+.logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: white;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.links a,
+.links span {
+  color: #efe9ff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: 99px;
+}
+
+.links .aktiv {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Überschrift links, Bild rechts */
+.hero-inhalt {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 2.5rem;
+}
+
+.hinweis-oben {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  margin: 0 0 0.8rem;
+}
+
+.untertitel {
+  font-size: 1.35rem;
+  color: #efe9ff;
+  margin: 0;
+  max-width: 34rem;
+}
+
+.hero-bild {
+  width: 100%;
+  max-height: 17rem;
+}
+
+/* Countdown: vier weiße Felder nebeneinander */
+.uhr {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.2rem;
+}
+
+.feld {
+  background: white;
+  color: var(--lila-zahl);
+  border-radius: 20px;
+  text-align: center;
+  padding: 1.4rem 0 1.1rem;
+  box-shadow: 0 12px 28px rgba(50, 20, 110, 0.28);
+}
+
+.zahl {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9vw, 7.5rem);
+  line-height: 1;
+}
+
+.einheit {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #7a6aa6;
+}
+
+.uhr-text {
+  font-size: 1.2rem;
+  color: #efe9ff;
+  margin: 1.2rem 0 0;
+  text-align: center;
+}
+
+/* Welle unten im Kopfbereich */
+.welle {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 5rem;
+  display: block;
+  fill: var(--hintergrund);
+}
+
+/* =========================================================
+   Karten mit Bildern
+   ========================================================= */
+.karten {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-top: -2.5rem;   /* Karten ragen etwas in den Kopfbereich */
+  position: relative;
+}
+
+.karte {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(50, 20, 110, 0.10);
+  display: flex;
+  flex-direction: column;
+}
+
+.bild {
+  height: 11rem;
+  padding: 1.2rem 1.5rem;
+}
+
+.bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bild.lila { background: #efeaff; }
+.bild.rosa { background: #fdeef4; }
+.bild.mint { background: #e9f4f6; }
+
+.karte-text {
+  padding: 1.4rem 1.6rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.karte h3 {
+  font-size: 1.8rem;
+  margin: 0 0 0.4rem;
+}
+
+.karte p {
+  margin: 0 0 1.2rem;
+  color: var(--text-grau);
+  flex: 1;
+}
+
+.knopf {
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  background: #f1eff8;
+  color: #8a84a3;
+}
+
+/* =========================================================
+   Text und Bild nebeneinander
+   ========================================================= */
+.zeile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin: 5.5rem 0;
+}
+
+/* Bild links, Text rechts */
+.zeile.umgekehrt > div {
+  order: 2;
+}
+
+.zeile img {
+  width: 100%;
+  max-height: 19rem;
+}
+
+.zeile h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 0 0 1rem;
+}
+
+.zeile p {
+  margin: 0 0 1rem;
+  color: var(--text-grau);
+  max-width: 32rem;
+}
+
+.zeile .marke {
+  color: var(--lila);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* Balken: 600 Punkte Unterricht, 300 Punkte Prüfungen */
+.balken {
+  display: flex;
+  height: 3rem;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 1.4rem 0 0.5rem;
+  max-width: 32rem;
+  font-weight: 600;
+  color: white;
+}
+
+.balken div {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.teil-unterricht {
+  flex: 2;   /* 2 Teile von 3 */
+  background: var(--lila);
+}
+
+.teil-pruefung {
+  flex: 1;   /* 1 Teil von 3 */
+  background: #b39cf3;
+}
+
+.zeile .legende {
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Unterseiten: kleinerer Kopfbereich
+   ========================================================= */
+.hero-klein {
+  padding-bottom: 5rem;
+}
+
+.hero-klein .hero-inhalt {
+  padding-top: 1rem;
+}
+
+.hero-klein .hero-bild {
+  max-height: 12rem;
+}
+
+/* Link-Knopf auf der Startseite ("Zu den Klausuren") */
+a.knopf {
+  background: var(--lila);
+  color: white;
+  text-decoration: none;
+}
+
+/* =========================================================
+   Terminlisten (Klausuren, Abi-Termine)
+   ========================================================= */
+.filter-box {
+  position: relative;
+  margin-top: -2.5rem;
+  background: white;
+  border-radius: 22px;
+  padding: 1.6rem 1.8rem 1.8rem;
+  box-shadow: 0 10px 30px rgba(50, 20, 110, 0.10);
+}
+
+.filter-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.filter-kopf h2 {
+  font-size: 1.7rem;
+  margin: 0 0 1rem;
+}
+
+.link-knopf {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--lila);
+  cursor: pointer;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 99px;
+  border: 2px solid #e3dcf7;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* gewählter Kurs */
+.chip[aria-pressed="true"] {
+  background: var(--lila);
+  border-color: var(--lila);
+  color: white;
+}
+
+.chip:focus-visible,
+.link-knopf:focus-visible {
+  outline: 3px solid var(--lila-hell);
+  outline-offset: 2px;
+}
+
+/* Zeile mit "In Kalender eintragen" */
+.kalender-zeile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee9f8;
+}
+
+.kalender-hinweis {
+  color: var(--text-grau);
+  font-size: 0.95rem;
+}
+
+.beispiel-hinweis {
+  background: #fff4d6;
+  border: 1px solid #f0d58a;
+  color: #6b4e00;
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  margin: 1.4rem 0 0;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 1.6rem 0 1rem;
+}
+
+/* ein Kasten pro Tag */
+.tag-gruppe {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  gap: 1.4rem;
+  align-items: center;
+  background: white;
+  border-radius: 18px;
+  padding: 1rem 1.4rem;
+  box-shadow: 0 6px 20px rgba(50, 20, 110, 0.07);
+}
+
+.datum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #efeaff;
+  color: var(--lila-zahl);
+  border-radius: 14px;
+  padding: 0.5rem 0;
+  line-height: 1.15;
+}
+
+.wochentag,
+.monat {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tag {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.eintraege {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Kursname, Info und Link nebeneinander, bei Platzmangel in die nächste Zeile */
+.eintrag {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+
+.kurs-name {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.info {
+  color: var(--text-grau);
+}
+
+/* Link "Vorgaben 2027" bei den Abi-Terminen */
+.vorgaben-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--lila);
+  white-space: nowrap;
+}
+
+.bis {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #7a6aa6;
+  background: #f3f0fb;
+  border-radius: 99px;
+  padding: 0.3rem 0.85rem;
+  white-space: nowrap;
+}
+
+/* Termine in den nächsten 7 Tagen */
+.tag-gruppe.bald .datum,
+.tag-gruppe.bald .bis {
+  background: var(--lila);
+  color: white;
+}
+
+.leer {
+  background: white;
+  border-radius: 18px;
+  padding: 1.6rem;
+  text-align: center;
+  color: var(--text-grau);
+  margin: 0;
+}
+
+.quelle {
+  font-size: 0.95rem;
+  color: var(--text-grau);
+  margin: 0 0 1rem;
+}
+
+.quelle:last-child {
+  margin-bottom: 4rem;
+}
+
+.quelle a {
+  color: var(--lila);
+}
+
+/* =========================================================
+   Abi-Rechner
+   ========================================================= */
+.box {
+  background: white;
+  border-radius: 22px;
+  padding: 1.6rem 1.8rem 1.8rem;
+  box-shadow: 0 10px 30px rgba(50, 20, 110, 0.10);
+}
+
+.box h2 {
+  font-size: 1.7rem;
+  margin: 0 0 0.6rem;
+}
+
+/* erster Kasten ragt in den Kopfbereich */
+.box-oben {
+  position: relative;
+  margin-top: -2.5rem;
+}
+
+.box-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.knoepfe {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.knopf-klein {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  border: 0;
+  background: var(--lila);
+  color: white;
+  cursor: pointer;
+}
+
+.knopf-klein.grau {
+  background: #f1eff8;
+  color: var(--text-grau);
+}
+
+.erklaerung {
+  color: var(--text-grau);
+  margin: 0 0 1rem;
+  max-width: 44rem;
+}
+
+/* Tabelle darf auf dem Handy seitlich scrollen, die Seite nicht */
+.tabelle-scroll {
+  overflow-x: auto;
+}
+
+/* Hinweis nur auf dem Handy zeigen */
+.nur-handy {
+  display: none;
+  font-size: 0.9rem;
+  color: var(--lila);
+  margin: 0 0 0.5rem;
+}
+
+.kurs-tabelle {
+  border-collapse: collapse;
+}
+
+.rechner input.fach {
+  width: 15rem;
+}
+
+.kurs-tabelle th {
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text-grau);
+  padding: 0 0.3rem 0.4rem;
+}
+
+.kurs-tabelle td {
+  padding: 0.25rem 0.3rem;
+}
+
+.mitte {
+  text-align: center;
+}
+
+/* Eingabefelder */
+.rechner input[type="text"],
+.rechner input[type="number"],
+.rechner select {
+  font: inherit;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid #e3dcf7;
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+}
+
+.rechner input.punkt {
+  width: 4.2rem;
+  text-align: center;
+}
+
+.rechner input:focus,
+.rechner select:focus {
+  outline: none;
+  border-color: var(--lila);
+}
+
+/* ungültige Punktzahl (z. B. 17) */
+.rechner input.fehler {
+  border-color: #d93a4a;
+  background: #fff0f2;
+}
+
+.rechner input.lk {
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--lila);
+}
+
+.entfernen {
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #a39cba;
+  cursor: pointer;
+}
+
+.entfernen:hover {
+  background: #f1eff8;
+  color: var(--text);
+}
+
+#neue-zeile {
+  margin-top: 0.8rem;
+}
+
+.info-zeile {
+  color: var(--text-grau);
+  font-size: 0.95rem;
+  margin: 0.6rem 0 0;
+}
+
+.zwei-spalten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin: 1.4rem 0;
+}
+
+/* Beschriftung links, Feld rechts */
+.pruefungen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem 1rem;
+  align-items: center;
+}
+
+.pruefungen select {
+  width: 5.5rem;
+}
+
+/* Ergebnis-Kasten */
+.ergebnis-box {
+  background: linear-gradient(160deg, white 0%, #f3efff 100%);
+}
+
+.ergebnis-titel {
+  font-weight: 600;
+  color: var(--text-grau);
+  margin: 0;
+}
+
+.note {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--lila-zahl);
+  margin: 0.2rem 0 1rem;
+}
+
+.bloecke {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.bloecke p {
+  margin: 0;
+  background: white;
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text-grau);
+  line-height: 1.35;
+}
+
+.bloecke b {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+.ergebnis-text {
+  color: var(--text-grau);
+}
+
+.ziel {
+  font-size: 1.25rem;
+  background: white;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+}
+
+.ziel b {
+  color: var(--lila-zahl);
+}
+
+.ziel.gut {
+  color: #1d7a52;
+}
+
+.ziel.schlecht {
+  color: #b3263a;
+}
+
+.warnungen {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem 0.8rem 2rem;
+  background: #fff4d6;
+  border-radius: 14px;
+  color: #6b4e00;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Startseite: "Deine nächste Klausur"
+   ========================================================= */
+.naechste + .karten {
+  margin-top: 1.4rem;   /* nur der erste Kasten ragt in den Kopfbereich */
+}
+
+.naechste .tag-gruppe {
+  box-shadow: none;
+  padding: 0.4rem 0 0;
+}
+
+.naechste-text {
+  color: var(--text-grau);
+  margin: 0.2rem 0 1rem;
+}
+
+a.link-knopf {
+  text-decoration: none;
+}
+
+/* =========================================================
+   Fußzeile
+   ========================================================= */
+.fuss {
+  background: var(--fuss);
+  color: #c4bcdc;
+  padding: 2.6rem 0;
+  font-size: 0.95rem;
+}
+
+.fuss-inhalt {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.fuss p {
+  margin: 0.3rem 0;
+  max-width: 30rem;
+}
+
+.fuss a {
+  color: white;
+}
+
+.fuss-logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* =========================================================
+   Handy: alles untereinander
+   ========================================================= */
+@media (max-width: 52rem) {
+  .hero-inhalt,
+  .zeile {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .zeile.umgekehrt > div {
+    order: 0;
+  }
+
+  .karten {
+    grid-template-columns: 1fr;
+  }
+
+  /* Menü unter das Logo, etwas kleiner */
+  .nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 0.1rem;
+    margin-left: -0.7rem;
+  }
+
+  .links a,
+  .links span {
+    font-size: 0.95rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .hero-bild {
+    max-height: 13rem;
+  }
+
+  /* Auf Unterseiten ohne Bild, damit die Liste schneller sichtbar ist */
+  .hero-klein .hero-bild {
+    display: none;
+  }
+
+  .uhr {
+    gap: 0.5rem;
+  }
+
+  .einheit {
+    font-size: 0.85rem;
+  }
+
+  /* Beschriftung im Balken bleibt auf einer Zeile */
+  .balken {
+    font-size: 0.85rem;
+  }
+
+  .balken div {
+    padding: 0 0.6rem;
+    white-space: nowrap;
+  }
+
+  /* Terminliste: "in N Tagen" unter die Kurse */
+  .tag-gruppe {
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0.6rem 1rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .bis {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .filter-box,
+  .box {
+    padding: 1.3rem 1.2rem 1.4rem;
+  }
+
+  /* Rechner: Kästen untereinander */
+  .zwei-spalten {
+    grid-template-columns: 1fr;
+  }
+
+  .note {
+    font-size: 4.5rem;
+  }
+
+  .rechner input.fach {
+    width: 9rem;
+  }
+
+  .rechner input.punkt {
+    width: 3.3rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
+
+  .box-kopf .knoepfe {
+    margin-bottom: 0.8rem;
+  }
+
+  .nur-handy {
+    display: block;
+  }
+
+  .bloecke b {
+    font-size: 1.4rem;
+  }
+}
