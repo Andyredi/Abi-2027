@@ -13,7 +13,6 @@ const KLAUSUREN = [
   { datum: "2026-12-10", kurs: "Deutsch LK", info: "8:50 bis 12:35, B201" },
   { datum: "2026-12-18", kurs: "Mathematik GK1", info: "ab 8:50, B201" },
   { datum: "2026-12-18", kurs: "Mathematik LK", info: "8:50 bis 12:35, B215" },
-  { datum: "2026-12-23", kurs: "Aurabattle LK", info: "10:20 bis 14:35, B201" },
 ];
 
 
