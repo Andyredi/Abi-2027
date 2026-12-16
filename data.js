@@ -1,12 +1,6 @@
-// =========================================================
-// Daten für die Seiten "Klausuren" und "Abi-Termine"
-// Jeder Termin: datum ("JJJJ-MM-TT"), kurs (wonach gefiltert wird), info (optional)
-// =========================================================
-
 
 // ---------- Klausuren unseres Jahrgangs ----------
-// Quelle: Stundenplan in WebUntis (orange markierte Stunden = Klausur).
-// Neue Klausur = neue Zeile. Kursnamen so, wie sie im Stundenplan der Q2 stehen.
+
 const KLAUSUREN = [
   { datum: "2026-12-08", kurs: "Biologie LK", info: "10:20 bis 11:25, B213" },
   { datum: "2026-12-10", kurs: "Deutsch GK1", info: "8:50 bis 11:25, B215" },
@@ -17,9 +11,7 @@ const KLAUSUREN = [
 
 
 // ---------- Schriftliche Abiturprüfungen 2027 in NRW ----------
-// Quelle: Runderlass des Schulministeriums NRW vom 30.05.2025, Anlage A (Haupttermine)
-// https://bass.schule.nrw/20189.htm – Beginn jeweils 9:00 Uhr.
-// Fächer nur für Weiterbildungskollegs sind nicht aufgeführt.
+
 const ABI_TERMINE = [
   // Dienstag, 13.04.2027 – nur Leistungskurse
   { datum: "2027-04-13", kurs: "Kunst", info: "LK" },
@@ -86,8 +78,7 @@ const ABI_TERMINE = [
 
 
 // ---------- Abitur-Vorgaben 2027: Welche Themen werden geprüft? ----------
-// Offizielle Fachseiten des Schulministeriums NRW (Standardsicherung).
-// Auf jeder Fachseite steht das PDF „Vorgaben Abitur 2027“ (immer die aktuelle Fassung).
+
 const VORGABEN_BASIS = "https://www.standardsicherung.schulministerium.nrw.de/zentralabitur-gost/faecher/";
 const VORGABEN_SEITEN = {
   "Biologie": "biologie-gost",
